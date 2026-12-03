@@ -1,0 +1,1386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme ver="2.0">
+  <Gates>
+    <Gate id="g0">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.Register8</class>
+      <gridX>20</gridX>
+      <gridY>7</gridY>
+      <properties>
+        <property name="name" value="REG1" />
+        <property name="swapped" value="false" />
+      </properties>
+    </Gate>
+    <Gate id="g1">
+      <class>sk.uniza.fri.cp.SchematicSim.Buses.DataBus8</class>
+      <gridX>8</gridX>
+      <gridY>7</gridY>
+      <properties>
+        <property name="rows" value="18" />
+        <property name="topRow" value="0" />
+        <property name="rowUnit" value="10" />
+        <property name="taps" value="0:20;1:40;2:60;3:80;4:100;5:120;6:140;7:160" />
+      </properties>
+    </Gate>
+    <Gate id="g2">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.SevenSegmentDisplay</class>
+      <gridX>36</gridX>
+      <gridY>7</gridY>
+      <properties>
+        <property name="color" value="#0000FF" />
+      </properties>
+    </Gate>
+    <Gate id="g3">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.Input</class>
+      <gridX>29</gridX>
+      <gridY>23</gridY>
+      <properties>
+        <property name="pinSide" value="RIGHT" />
+        <property name="state" value="0" />
+      </properties>
+    </Gate>
+    <Gate id="g5">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.Input</class>
+      <gridX>13</gridX>
+      <gridY>23</gridY>
+      <properties>
+        <property name="pinSide" value="RIGHT" />
+        <property name="state" value="0" />
+      </properties>
+    </Gate>
+    <Gate id="g6">
+      <class>sk.uniza.fri.cp.SchematicSim.Buses.ControlBus</class>
+      <gridX>4</gridX>
+      <gridY>7</gridY>
+      <properties>
+        <property name="rows" value="14" />
+        <property name="topRow" value="0" />
+        <property name="rowUnit" value="10" />
+        <property name="taps" value="2:70" />
+      </properties>
+    </Gate>
+    <Gate id="g7">
+      <class>sk.uniza.fri.cp.SchematicSim.Buses.ControlBus</class>
+      <gridX>4</gridX>
+      <gridY>34</gridY>
+      <properties>
+        <property name="rows" value="14" />
+        <property name="topRow" value="0" />
+        <property name="rowUnit" value="10" />
+        <property name="taps" value="2:30" />
+      </properties>
+    </Gate>
+    <Gate id="g8">
+      <class>sk.uniza.fri.cp.SchematicSim.Buses.DataBus8</class>
+      <gridX>8</gridX>
+      <gridY>34</gridY>
+      <properties>
+        <property name="rows" value="18" />
+        <property name="topRow" value="0" />
+        <property name="rowUnit" value="10" />
+        <property name="taps" value="0:20;1:40;2:60;3:80;4:100;5:120;6:140;7:160" />
+      </properties>
+    </Gate>
+    <Gate id="g10">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.Register8</class>
+      <gridX>20</gridX>
+      <gridY>34</gridY>
+      <properties>
+        <property name="name" value="REG2" />
+        <property name="swapped" value="false" />
+      </properties>
+    </Gate>
+    <Gate id="g11">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.Input</class>
+      <gridX>13</gridX>
+      <gridY>50</gridY>
+      <properties>
+        <property name="pinSide" value="RIGHT" />
+        <property name="state" value="0" />
+      </properties>
+    </Gate>
+    <Gate id="g12">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.SevenSegmentDisplay</class>
+      <gridX>36</gridX>
+      <gridY>34</gridY>
+      <properties>
+        <property name="color" value="#0000FF" />
+      </properties>
+    </Gate>
+    <Gate id="g13">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.Input</class>
+      <gridX>29</gridX>
+      <gridY>50</gridY>
+      <properties>
+        <property name="pinSide" value="RIGHT" />
+        <property name="state" value="0" />
+      </properties>
+    </Gate>
+    <Gate id="g14">
+      <class>sk.uniza.fri.cp.SchematicSim.Buses.ControlBus</class>
+      <gridX>4</gridX>
+      <gridY>60</gridY>
+      <properties>
+        <property name="rows" value="14" />
+        <property name="topRow" value="0" />
+        <property name="rowUnit" value="10" />
+        <property name="taps" value="2:20" />
+      </properties>
+    </Gate>
+    <Gate id="g15">
+      <class>sk.uniza.fri.cp.SchematicSim.Buses.DataBus8</class>
+      <gridX>8</gridX>
+      <gridY>60</gridY>
+      <properties>
+        <property name="rows" value="18" />
+        <property name="topRow" value="0" />
+        <property name="rowUnit" value="10" />
+        <property name="taps" value="0:20;1:40;2:60;3:80;4:100;5:120;6:140;7:160" />
+      </properties>
+    </Gate>
+    <Gate id="g16">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.Register8</class>
+      <gridX>20</gridX>
+      <gridY>60</gridY>
+      <properties>
+        <property name="name" value="REG3" />
+        <property name="swapped" value="false" />
+      </properties>
+    </Gate>
+    <Gate id="g18">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.Input</class>
+      <gridX>13</gridX>
+      <gridY>76</gridY>
+      <properties>
+        <property name="pinSide" value="RIGHT" />
+        <property name="state" value="0" />
+      </properties>
+    </Gate>
+    <Gate id="g19">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.SevenSegmentDisplay</class>
+      <gridX>36</gridX>
+      <gridY>60</gridY>
+      <properties>
+        <property name="color" value="#0000FF" />
+      </properties>
+    </Gate>
+    <Gate id="g20">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.Input</class>
+      <gridX>29</gridX>
+      <gridY>76</gridY>
+      <properties>
+        <property name="pinSide" value="RIGHT" />
+        <property name="state" value="0" />
+      </properties>
+    </Gate>
+    <Gate id="g21">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.MatrixKeyboard</class>
+      <gridX>55</gridX>
+      <gridY>19</gridY>
+      <properties />
+    </Gate>
+    <Gate id="g24">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.Register8</class>
+      <gridX>82</gridX>
+      <gridY>6</gridY>
+      <properties>
+        <property name="name" value="REG4" />
+        <property name="swapped" value="false" />
+      </properties>
+    </Gate>
+    <Gate id="g22">
+      <class>sk.uniza.fri.cp.SchematicSim.Buses.DataBus8</class>
+      <gridX>92</gridX>
+      <gridY>6</gridY>
+      <properties>
+        <property name="rows" value="18" />
+        <property name="topRow" value="-1" />
+        <property name="rowUnit" value="10" />
+        <property name="taps" value="0:20;1:40;2:60;3:80;4:100;5:120;6:140;7:160" />
+      </properties>
+    </Gate>
+    <Gate id="g25">
+      <class>sk.uniza.fri.cp.SchematicSim.Buses.ControlBus</class>
+      <gridX>74</gridX>
+      <gridY>17</gridY>
+      <properties>
+        <property name="rows" value="14" />
+        <property name="topRow" value="0" />
+        <property name="rowUnit" value="10" />
+        <property name="taps" value="3:70" />
+      </properties>
+    </Gate>
+    <Gate id="g26">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.Input</class>
+      <gridX>76</gridX>
+      <gridY>24</gridY>
+      <properties>
+        <property name="pinSide" value="RIGHT" />
+        <property name="state" value="1" />
+      </properties>
+    </Gate>
+    <Gate id="g4">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.NorGate</class>
+      <gridX>10</gridX>
+      <gridY>25</gridY>
+      <properties>
+        <property name="inputs" value="2" />
+      </properties>
+    </Gate>
+    <Gate id="g9">
+      <class>sk.uniza.fri.cp.SchematicSim.Buses.AddressBus16</class>
+      <gridX>0</gridX>
+      <gridY>7</gridY>
+      <properties>
+        <property name="rows" value="34" />
+        <property name="topRow" value="0" />
+        <property name="rowUnit" value="10" />
+        <property name="taps" value="0:20;1:40;2:60;3:80;4:100;5:120;6:140;7:160;8:180;9:200;10:220;11:240;12:260;13:280;14:300;15:320" />
+      </properties>
+    </Gate>
+    <Gate id="g17">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.NorGate</class>
+      <gridX>10</gridX>
+      <gridY>52</gridY>
+      <properties>
+        <property name="inputs" value="2" />
+      </properties>
+    </Gate>
+    <Gate id="g27">
+      <class>sk.uniza.fri.cp.SchematicSim.Gates.NorGate</class>
+      <gridX>10</gridX>
+      <gridY>78</gridY>
+      <properties>
+        <property name="inputs" value="2" />
+      </properties>
+    </Gate>
+    <Gate id="g23">
+      <class>sk.uniza.fri.cp.SchematicSim.Buses.AddressBus16</class>
+      <gridX>49</gridX>
+      <gridY>10</gridY>
+      <properties>
+        <property name="rows" value="34" />
+        <property name="topRow" value="0" />
+        <property name="rowUnit" value="10" />
+        <property name="taps" value="0:20;1:40;2:60;3:80;4:100;5:120;6:140;7:160;8:180;9:200;10:220;11:240;12:260;13:280;14:300;15:320" />
+      </properties>
+    </Gate>
+  </Gates>
+  <Wires>
+    <Wire color="#000000">
+      <start>
+        <gateId>g1</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <gateId>g0</gateId>
+        <pinIndex>0</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g1</gateId>
+        <pinIndex>1</pinIndex>
+      </start>
+      <end>
+        <gateId>g0</gateId>
+        <pinIndex>1</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g1</gateId>
+        <pinIndex>2</pinIndex>
+      </start>
+      <end>
+        <gateId>g0</gateId>
+        <pinIndex>2</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g1</gateId>
+        <pinIndex>3</pinIndex>
+      </start>
+      <end>
+        <gateId>g0</gateId>
+        <pinIndex>3</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g1</gateId>
+        <pinIndex>4</pinIndex>
+      </start>
+      <end>
+        <gateId>g0</gateId>
+        <pinIndex>4</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g1</gateId>
+        <pinIndex>5</pinIndex>
+      </start>
+      <end>
+        <gateId>g0</gateId>
+        <pinIndex>5</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g1</gateId>
+        <pinIndex>6</pinIndex>
+      </start>
+      <end>
+        <gateId>g0</gateId>
+        <pinIndex>6</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g1</gateId>
+        <pinIndex>7</pinIndex>
+      </start>
+      <end>
+        <gateId>g0</gateId>
+        <pinIndex>7</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g0</gateId>
+        <pinIndex>10</pinIndex>
+      </start>
+      <end>
+        <gateId>g2</gateId>
+        <pinIndex>0</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g0</gateId>
+        <pinIndex>11</pinIndex>
+      </start>
+      <end>
+        <gateId>g2</gateId>
+        <pinIndex>1</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g0</gateId>
+        <pinIndex>12</pinIndex>
+      </start>
+      <end>
+        <gateId>g2</gateId>
+        <pinIndex>2</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g0</gateId>
+        <pinIndex>13</pinIndex>
+      </start>
+      <end>
+        <gateId>g2</gateId>
+        <pinIndex>3</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g0</gateId>
+        <pinIndex>14</pinIndex>
+      </start>
+      <end>
+        <gateId>g2</gateId>
+        <pinIndex>4</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g0</gateId>
+        <pinIndex>15</pinIndex>
+      </start>
+      <end>
+        <gateId>g2</gateId>
+        <pinIndex>5</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g0</gateId>
+        <pinIndex>16</pinIndex>
+      </start>
+      <end>
+        <gateId>g2</gateId>
+        <pinIndex>6</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g0</gateId>
+        <pinIndex>17</pinIndex>
+      </start>
+      <end>
+        <gateId>g2</gateId>
+        <pinIndex>7</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g2</gateId>
+        <pinIndex>8</pinIndex>
+      </start>
+      <end>
+        <gateId>g3</gateId>
+        <pinIndex>0</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g5</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <gateId>g0</gateId>
+        <pinIndex>8</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g6</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>80.0</x>
+          <y>140.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>80.0</x>
+          <y>140.0</y>
+        </junction>
+      </start>
+      <end>
+        <junction>
+          <x>80.0</x>
+          <y>270.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g8</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <gateId>g10</gateId>
+        <pinIndex>0</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g8</gateId>
+        <pinIndex>1</pinIndex>
+      </start>
+      <end>
+        <gateId>g10</gateId>
+        <pinIndex>1</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g8</gateId>
+        <pinIndex>2</pinIndex>
+      </start>
+      <end>
+        <gateId>g10</gateId>
+        <pinIndex>2</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g8</gateId>
+        <pinIndex>3</pinIndex>
+      </start>
+      <end>
+        <gateId>g10</gateId>
+        <pinIndex>3</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g8</gateId>
+        <pinIndex>4</pinIndex>
+      </start>
+      <end>
+        <gateId>g10</gateId>
+        <pinIndex>4</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g8</gateId>
+        <pinIndex>5</pinIndex>
+      </start>
+      <end>
+        <gateId>g10</gateId>
+        <pinIndex>5</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g8</gateId>
+        <pinIndex>6</pinIndex>
+      </start>
+      <end>
+        <gateId>g10</gateId>
+        <pinIndex>6</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g8</gateId>
+        <pinIndex>7</pinIndex>
+      </start>
+      <end>
+        <gateId>g10</gateId>
+        <pinIndex>7</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g11</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <gateId>g10</gateId>
+        <pinIndex>8</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g10</gateId>
+        <pinIndex>10</pinIndex>
+      </start>
+      <end>
+        <gateId>g12</gateId>
+        <pinIndex>0</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g10</gateId>
+        <pinIndex>11</pinIndex>
+      </start>
+      <end>
+        <gateId>g12</gateId>
+        <pinIndex>1</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g10</gateId>
+        <pinIndex>12</pinIndex>
+      </start>
+      <end>
+        <gateId>g12</gateId>
+        <pinIndex>2</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g10</gateId>
+        <pinIndex>13</pinIndex>
+      </start>
+      <end>
+        <gateId>g12</gateId>
+        <pinIndex>3</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g10</gateId>
+        <pinIndex>14</pinIndex>
+      </start>
+      <end>
+        <gateId>g12</gateId>
+        <pinIndex>4</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g10</gateId>
+        <pinIndex>15</pinIndex>
+      </start>
+      <end>
+        <gateId>g12</gateId>
+        <pinIndex>5</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g10</gateId>
+        <pinIndex>16</pinIndex>
+      </start>
+      <end>
+        <gateId>g12</gateId>
+        <pinIndex>6</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g10</gateId>
+        <pinIndex>17</pinIndex>
+      </start>
+      <end>
+        <gateId>g12</gateId>
+        <pinIndex>7</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g13</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <gateId>g12</gateId>
+        <pinIndex>8</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g7</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>80.0</x>
+          <y>370.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g15</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>0</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g15</gateId>
+        <pinIndex>1</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>1</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g15</gateId>
+        <pinIndex>2</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>2</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g15</gateId>
+        <pinIndex>3</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>3</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g15</gateId>
+        <pinIndex>4</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>4</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g15</gateId>
+        <pinIndex>5</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>5</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g15</gateId>
+        <pinIndex>6</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>6</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g15</gateId>
+        <pinIndex>7</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>7</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g18</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>8</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g19</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>10</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g19</gateId>
+        <pinIndex>1</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>11</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g19</gateId>
+        <pinIndex>2</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>12</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g19</gateId>
+        <pinIndex>3</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>13</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g19</gateId>
+        <pinIndex>4</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>14</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g19</gateId>
+        <pinIndex>5</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>15</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g19</gateId>
+        <pinIndex>6</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>16</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g19</gateId>
+        <pinIndex>7</pinIndex>
+      </start>
+      <end>
+        <gateId>g16</gateId>
+        <pinIndex>17</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g20</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <gateId>g19</gateId>
+        <pinIndex>8</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g21</gateId>
+        <pinIndex>4</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>589.9999999999999</x>
+          <y>80.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>589.9999999999999</x>
+          <y>80.0</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g24</gateId>
+        <pinIndex>0</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g21</gateId>
+        <pinIndex>5</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>630.0000000000001</x>
+          <y>100.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>630.0000000000001</x>
+          <y>100.0</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g24</gateId>
+        <pinIndex>1</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g21</gateId>
+        <pinIndex>6</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>670.0</x>
+          <y>119.99999999999999</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>670.0</x>
+          <y>119.99999999999999</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g24</gateId>
+        <pinIndex>2</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g21</gateId>
+        <pinIndex>7</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>709.9999999999999</x>
+          <y>139.99999999999997</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>709.9999999999999</x>
+          <y>139.99999999999997</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g24</gateId>
+        <pinIndex>3</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <x>900.0</x>
+        <y>80.0</y>
+      </start>
+      <end>
+        <gateId>g24</gateId>
+        <pinIndex>14</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g24</gateId>
+        <pinIndex>11</pinIndex>
+      </start>
+      <end>
+        <gateId>g22</gateId>
+        <pinIndex>1</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g24</gateId>
+        <pinIndex>10</pinIndex>
+      </start>
+      <end>
+        <gateId>g22</gateId>
+        <pinIndex>0</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g24</gateId>
+        <pinIndex>12</pinIndex>
+      </start>
+      <end>
+        <gateId>g22</gateId>
+        <pinIndex>2</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g24</gateId>
+        <pinIndex>13</pinIndex>
+      </start>
+      <end>
+        <gateId>g22</gateId>
+        <pinIndex>3</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g25</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <gateId>g24</gateId>
+        <pinIndex>8</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g26</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <gateId>g24</gateId>
+        <pinIndex>9</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g4</gateId>
+        <pinIndex>2</pinIndex>
+      </start>
+      <end>
+        <gateId>g0</gateId>
+        <pinIndex>9</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>80.0</x>
+          <y>270.0</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g4</gateId>
+        <pinIndex>0</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>30.0</x>
+          <y>290.0</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g4</gateId>
+        <pinIndex>1</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g10</gateId>
+        <pinIndex>9</pinIndex>
+      </start>
+      <end>
+        <gateId>g17</gateId>
+        <pinIndex>2</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>80.0</x>
+          <y>370.0</y>
+        </junction>
+      </start>
+      <end>
+        <junction>
+          <x>80.0</x>
+          <y>540.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>80.0</x>
+          <y>540.0</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g17</gateId>
+        <pinIndex>0</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>40.0</x>
+          <y>560.0</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g17</gateId>
+        <pinIndex>1</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g16</gateId>
+        <pinIndex>9</pinIndex>
+      </start>
+      <end>
+        <gateId>g27</gateId>
+        <pinIndex>2</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>50.0</x>
+          <y>820.0</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g27</gateId>
+        <pinIndex>1</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g14</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>80.0</x>
+          <y>620.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>80.0</x>
+          <y>620.0</y>
+        </junction>
+      </start>
+      <end>
+        <junction>
+          <x>80.0</x>
+          <y>800.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>80.0</x>
+          <y>800.0</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g27</gateId>
+        <pinIndex>0</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g9</gateId>
+        <pinIndex>6</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>30.0</x>
+          <y>210.00000000000003</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>30.0</x>
+          <y>210.00000000000003</y>
+        </junction>
+      </start>
+      <end>
+        <junction>
+          <x>30.0</x>
+          <y>290.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g9</gateId>
+        <pinIndex>5</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>40.0</x>
+          <y>190.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>40.0</x>
+          <y>190.0</y>
+        </junction>
+      </start>
+      <end>
+        <junction>
+          <x>40.0</x>
+          <y>560.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g9</gateId>
+        <pinIndex>4</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>50.0</x>
+          <y>169.99999999999997</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>50.0</x>
+          <y>169.99999999999997</y>
+        </junction>
+      </start>
+      <end>
+        <junction>
+          <x>50.0</x>
+          <y>820.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g23</gateId>
+        <pinIndex>0</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>530.0</x>
+          <y>120.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>530.0</x>
+          <y>120.0</y>
+        </junction>
+      </start>
+      <end>
+        <junction>
+          <x>530.0</x>
+          <y>350.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>530.0</x>
+          <y>350.0</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g21</gateId>
+        <pinIndex>3</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g23</gateId>
+        <pinIndex>1</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>540.0</x>
+          <y>139.99999999999997</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>540.0</x>
+          <y>139.99999999999997</y>
+        </junction>
+      </start>
+      <end>
+        <junction>
+          <x>540.0</x>
+          <y>310.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>540.0</x>
+          <y>310.0</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g21</gateId>
+        <pinIndex>2</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g23</gateId>
+        <pinIndex>2</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>550.0</x>
+          <y>160.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>550.0</x>
+          <y>160.0</y>
+        </junction>
+      </start>
+      <end>
+        <junction>
+          <x>550.0</x>
+          <y>270.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>550.0</x>
+          <y>270.0</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g21</gateId>
+        <pinIndex>1</pinIndex>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <gateId>g23</gateId>
+        <pinIndex>3</pinIndex>
+      </start>
+      <end>
+        <junction>
+          <x>560.0</x>
+          <y>180.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>560.0</x>
+          <y>180.0</y>
+        </junction>
+      </start>
+      <end>
+        <junction>
+          <x>560.0</x>
+          <y>230.0</y>
+        </junction>
+      </end>
+    </Wire>
+    <Wire color="#000000">
+      <start>
+        <junction>
+          <x>560.0</x>
+          <y>230.0</y>
+        </junction>
+      </start>
+      <end>
+        <gateId>g21</gateId>
+        <pinIndex>0</pinIndex>
+      </end>
+    </Wire>
+  </Wires>
+</Scheme>
