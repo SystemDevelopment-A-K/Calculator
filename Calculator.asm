@@ -24,7 +24,7 @@ main:
 wait_key:
     cal read_key
     cmi A, 0xFF
-    je  wait_key
+    je wait_key
     mvi B, 3
     mvi D, 0
     str B, D
@@ -42,6 +42,7 @@ wait_key:
     je  operation_division
     cmi A, 14
     je  button_equals
+
     jmp button_clear
 
 released:
@@ -51,127 +52,138 @@ released:
     jmp main
 
 read_key:
-    inn A, 1110b        ; aktívny riadok 1 (kľúče 0-3)
+    inn A, 1110b
     ani A, 0x0F
     cmi A, 0x0F
     jne key_row_1
-    inn A, 1101b        ; riadok 2 (kľúče 4-7)
+    inn A, 1101b
     ani A, 0x0F
     cmi A, 0x0F
     jne key_row_2
-    inn A, 1011b        ; riadok 3 (kľúče 8-B)
+    inn A, 1011b
     ani A, 0x0F
     cmi A, 0x0F
     jne key_row_3
-    inn A, 0111b        ; riadok 4 (kľúče C-F)
+    inn A, 0111b
     ani A, 0x0F
     cmi A, 0x0F
     jne key_row_4
     mvi A, 0xFF
     ret
 
-key_row_1: 
+key_row_1:
     mvi C, 0
     jmp key_column
 
-key_row_2: 
+key_row_2:
     mvi C, 4
     jmp key_column
 
-key_row_3: 
+key_row_3:
     mvi C, 8
-    JMP key_column
+    jmp key_column
 
-key_row_4: 
+key_row_4:
     mvi C, 12
 
-key_column:                ; nájdi, ktorý bit stĺpcov je 0
+key_column:
     mvi D, 0
-kc_loop:
+
+key_column_loop:
     mov B, A
-    ANI B, 1
-    JE  kc_found        ; bit = 0 -> toto je stlačený stĺpec
-    SHR A, 1
-    INC D
-    JMP kc_loop
-kc_found:
-    ADD C, D            ; kód = základ riadku + stĺpec
-    MOV A, C
-    RET
+    ani B, 1
+    je key_column_found
+    shr A, 1
+    inc D
+    jmp key_column_loop
 
-; ---- číslica (A = 0..9) ----
+key_column_found:
+    add C, D
+    mov A, C
+    ret
+
 digit:
-    MOV D, A            ; D = číslica
-    MVI B, 4
-    LDR C, B            ; C = príznak "nové číslo"
-    CMI C, 0
-    JE  d_append
-    MVI A, 0            ; začni nové číslo
-    MVI B, 0
-    STR B, A            ; zadávané = 0
-    MVI B, 4
-    STR B, A            ; príznak = 0
-d_append:
-    MVI B, 0
-    LDR A, B            ; A = zadávané číslo
-    CMI A, 26
-    JGE d_ignore        ; *10 by preplnilo 255
-    MOV B, A
-    SHL A, 3            ; A = číslo*8
-    SHL B, 1            ; B = číslo*2
-    ADD A, B            ; A = číslo*10
-    ADD A, D            ; + číslica
-    JCY d_ignore        ; presiahlo 255 -> ignoruj
-    MVI B, 0
-    STR B, A
-d_ignore:
-    JMP released
+    mov D, A
+    mvi B, 4
+    ldr C, B
+    cmi C, 0
+    JE  digit_append
+    mvi A, 0
+    mvi B, 0
+    str B, A
+    mvi B, 4
+    str B, A
 
-; ---- operátory ----
-op_add: MVI C, 1
-        JMP set_op
-op_sub: MVI C, 2
-        JMP set_op
-op_mul: MVI C, 3
-        JMP set_op
-op_div: MVI C, 4
-set_op:
-    MVI B, 0
-    LDR A, B
-    MVI B, 1
-    STR B, A            ; [1] = prvý operand
-    MVI B, 2
-    STR B, C            ; [2] = operátor
-    MVI A, 1
-    MVI B, 4
-    STR B, A            ; ďalšia číslica začne nové číslo
-    JMP released
+digit_append:
+    mvi B, 0
+    ldr A, B
+    cmi A, 26
+    jge digit_ignore
+    mov B, A
+    shl A, 3
+    shl B, 1
+    add A, B
+    add A, D
+    jcy digit_ignore
+    mvi B, 0
+    str B, A
 
-; ---- zmazanie ----
-btn_clr:
-    MVI A, 0
-    MVI B, 0
-    STR B, A
-    MVI B, 1
-    STR B, A
-    MVI B, 2
-    STR B, A
-    MVI B, 3
-    STR B, A
-    MVI B, 4
-    STR B, A
-    JMP released
+digit_ignore:
+    jmp released
+
+operation_addition:
+    mvi C, 1
+    jmp set_operation
+
+operation_subtraction:
+    mvi C, 2
+    jmp set_operation
+
+operation_multiplication: 
+    mvi C, 3
+    jmp set_operation
+
+operation_division: 
+    mvi C, 4
+
+set_operation:
+    mvi B, 0
+    ldr A, B
+    mvi B, 1
+    str B, A
+    mvi B, 2
+    str B, C
+    mvi A, 1
+    mvi B, 4
+    str B, A
+    jmp released
+
+button_clear:
+    mvi A, 0
+    mvi B, 0
+    str B, A
+    mvi B, 1
+    str B, A
+    mvi B, 2
+    str B, A
+    mvi B, 3
+    str B, A
+    mvi B, 4
+    str B, A
+    jmp released
 
 ; ---- výpočet ----
-btn_eq:
+button_equals:
     MVI B, 2
-    LDR C, B            ; C = operátor
+    LDR C, B
     CMI C, 0
-    JE  released        ; nič nezadané
-    MVI B, 1
-    LDR A, B            ; A = prvý operand
-    MVI B, 0
-    LDR D, B
+    JE  released
+
+    mvi B, 1
+    ldr A, B
+
+    mvi B, 0
+    ldr D, B
     MOV B, D            ; B = druhý operand
 
     CMI C, 1
