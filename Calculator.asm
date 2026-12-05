@@ -33,16 +33,16 @@ wait_key:
     jl  digit
 
     cmi A, 10
-    je  op_add
+    je  operation_addition
     cmi A, 11
-    je  op_sub
+    je  operation_subtraction
     cmi A, 12
-    je  op_mul
+    je  operation_multiplication
     cmi A, 13
-    je  op_div
+    je  operation_division
     cmi A, 14
-    je  btn_eq
-    jmp btn_clr
+    je  button_equals
+    jmp button_clear
 
 released:
     cal read_key
@@ -50,38 +50,45 @@ released:
     jne released
     jmp main
 
-; ---- čítanie klávesnice ----
-; výstup A: kód klávesy (riadok*4 + stĺpec), alebo 0xFF ak nič nie je stlačené
 read_key:
-    INN A, 1110b        ; aktívny riadok 1 (kľúče 0-3)
-    ANI A, 0x0F         ; DB4-DB7 sú nedefinované
-    CMI A, 0x0F
-    JNE key_r1          ; nejaký stĺpec je 0 = stlačené
-    INN A, 1101b        ; riadok 2 (kľúče 4-7)
-    ANI A, 0x0F
-    CMI A, 0x0F
-    JNE key_r2
-    INN A, 1011b        ; riadok 3 (kľúče 8-B)
-    ANI A, 0x0F
-    CMI A, 0x0F
-    JNE key_r3
-    INN A, 0111b        ; riadok 4 (kľúče C-F)
-    ANI A, 0x0F
-    CMI A, 0x0F
-    JNE key_r4
-    MVI A, 0xFF
-    RET
-key_r1: MVI C, 0
-        JMP key_col
-key_r2: MVI C, 4
-        JMP key_col
-key_r3: MVI C, 8
-        JMP key_col
-key_r4: MVI C, 12
-key_col:                ; nájdi, ktorý bit stĺpcov je 0
-    MVI D, 0
+    inn A, 1110b        ; aktívny riadok 1 (kľúče 0-3)
+    ani A, 0x0F
+    cmi A, 0x0F
+    jne key_row_1
+    inn A, 1101b        ; riadok 2 (kľúče 4-7)
+    ani A, 0x0F
+    cmi A, 0x0F
+    jne key_row_2
+    inn A, 1011b        ; riadok 3 (kľúče 8-B)
+    ani A, 0x0F
+    cmi A, 0x0F
+    jne key_row_3
+    inn A, 0111b        ; riadok 4 (kľúče C-F)
+    ani A, 0x0F
+    cmi A, 0x0F
+    jne key_row_4
+    mvi A, 0xFF
+    ret
+
+key_row_1: 
+    mvi C, 0
+    jmp key_column
+
+key_row_2: 
+    mvi C, 4
+    jmp key_column
+
+key_row_3: 
+    mvi C, 8
+    JMP key_column
+
+key_row_4: 
+    mvi C, 12
+
+key_column:                ; nájdi, ktorý bit stĺpcov je 0
+    mvi D, 0
 kc_loop:
-    MOV B, A
+    mov B, A
     ANI B, 1
     JE  kc_found        ; bit = 0 -> toto je stlačený stĺpec
     SHR A, 1
