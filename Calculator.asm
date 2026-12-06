@@ -172,121 +172,135 @@ button_clear:
     str B, A
     jmp released
 
-; ---- výpočet ----
 button_equals:
-    MVI B, 2
-    LDR C, B
-    CMI C, 0
-    JE  released
+    mvi B, 2
+    ldr C, B
+    cmi C, 0
+    je  released
 
     mvi B, 1
     ldr A, B
 
     mvi B, 0
     ldr D, B
-    MOV B, D            ; B = druhý operand
+    mov B, D
 
-    CMI C, 1
-    JE  c_add
-    CMI C, 2
-    JE  c_sub
-    CMI C, 3
-    JE  c_mul
-    JMP c_div
-c_add:
-    ADD A, B
-    JCY calc_err        ; súčet > 255
-    JMP calc_ok
-c_sub:
-    SUB A, B
-    JCY calc_err        ; A < B
-    JMP calc_ok
-c_mul:
-    MOV C, A            ; C = násobenec
-    MVI A, 0            ; A = výsledok
-    CMI B, 0
-    JE  calc_ok
-c_mul_l:
-    ADD A, C
-    JCY calc_err
-    DEC B
-    JNZ c_mul_l
-    JMP calc_ok
-c_div:
-    CMI B, 0
-    JE  calc_err        ; delenie nulou
-    MVI D, 0            ; D = podiel
-c_div_l:
-    CMP A, B
-    JL  c_div_e         ; A < B -> koniec
-    SUB A, B
-    INC D
-    JMP c_div_l
-c_div_e:
-    MOV A, D
-calc_ok:
-    MVI B, 0
-    STR B, A            ; výsledok sa zobrazí
-    MVI A, 0
-    MVI B, 2
-    STR B, A            ; operátor = žiadny
-    MVI A, 1
-    MVI B, 4
-    STR B, A            ; ďalšia číslica začne nové číslo
-    JMP released
-calc_err:
-    MVI A, 0
-    MVI B, 0
-    STR B, A
-    MVI B, 2
-    STR B, A
-    MVI B, 4
-    STR B, A
-    MVI A, 1
-    MVI B, 3
-    STR B, A            ; chyba = 1
-    JMP released
+    cmi C, 1
+    je  calculate_addition
+    cmi C, 2
+    je  calculate_subtraction
+    cmi C, 3
+    je  calculate_multiplication
 
-; ---- zobrazenie ----
+    jmp calculate_division
+
+calculate_addition:
+    add A, B
+    jcy calculation_error
+    jmp calculation_success
+
+calculate_subtraction:
+    SUB A, B
+    jcy calculation_error
+    jmp calculation_success
+
+calculate_multiplication:
+    mov C, A
+    mvi A, 0
+    cmi B, 0
+    je calculation_success
+
+calculate_multiplication_l:
+    add A, C
+    jcy calculation_error
+    dec B
+    jnz calculate_multiplication_l
+    jmp calculation_success
+
+calculate_division:
+    cmi B, 0
+    je calculation_error
+    mvi D, 0
+
+calculate_division_l:
+    cmp A, B
+    jl  calculate_division_exit
+    sub A, B
+    inc D
+    jmp calculate_division_l
+
+calculate_division_exit:
+    mov A, D
+
+calculation_success:
+    mvi B, 0
+    str B, A
+    mvi A, 0
+    mvi B, 2
+    str B, A
+    mvi A, 1
+    mvi B, 4
+    str B, A
+    jmp released
+
+calculation_error:
+    mvi A, 0
+    mvi B, 0
+    str B, A
+    mvi B, 2
+    str B, A
+    mvi B, 4
+    str B, A
+    mvi A, 1
+    mvi B, 3
+    str B, A
+    jmp released
+
 show:
-    MVI B, 3
-    LDR A, B
-    CMI A, 0
-    JNE show_err
-    MVI B, 0
-    LDR A, B            ; A = hodnota na zobrazenie
-    MVI B, 0            ; B = stovky
-s_h:
-    CMI A, 100
-    JL  s_h_end
-    SBI A, 100
-    INC B
-    JMP s_h
-s_h_end:
-    MVI C, 0            ; C = desiatky
-s_t:
-    CMI A, 10
-    JL  s_t_end
-    SBI A, 10
-    INC C
-    JMP s_t
-s_t_end:                ; A = jednotky
-    MMR D, A
-    OUT 0x60, D         ; jednotky (REG3)
-    MMR D, C
-    OUT 0x50, D         ; desiatky (REG2)
-    MMR D, B
-    OUT 0x30, D         ; stovky (REG1)
-    RET
-show_err:
-    MVI A, 10           ; index 10 = pomlčka
-    MMR D, A
-    OUT 0x60, D
-    OUT 0x50, D
-    OUT 0x30, D
-    RET
+    mvi B, 3
+    ldr A, B
+    cmi A, 0
+    jne show_error
+    mvi B, 0
+    ldr A, B
+    mvi B, 0
 
-; tabuľka segmentov (spoločná anóda, 0 = svieti; index = číslica)
+show_hundred:
+    cmi A, 100
+    jl  show_hundred_end
+    sbi A, 100
+    inc B
+    jmp show_hundred
+
+show_hundred_end:
+    mvi C, 0
+
+show_tens:
+    cmi A, 10
+    jl  show_tens_end
+    sbi A, 10
+    inc C
+    jmp show_tens
+
+show_tens_end:
+    mmr D, A
+    out 0x60, D
+    mmr D, C
+    out 0x50, D
+    mmr D, B
+    out 0x30, D
+    ret
+
+show_error:
+    mvi A, 10
+    mmr D, A
+    out 0x60, D
+    out 0x50, D
+    out 0x30, D
+    ret
+
+; tabuľka segmentov
+; index = číslica
 BYTE 0xC0   ; 0
 BYTE 0xF9   ; 1
 BYTE 0xA4   ; 2
@@ -297,4 +311,4 @@ BYTE 0x82   ; 6
 BYTE 0xF8   ; 7
 BYTE 0x80   ; 8
 BYTE 0x90   ; 9
-BYTE 0xBF   ; 10 = pomlčka
+BYTE 0xBF   ; 10 = pomlčka (pre chybový stav)
