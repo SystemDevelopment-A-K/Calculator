@@ -204,7 +204,7 @@ calculate_addition:
     jmp calculation_success
 
 calculate_subtraction:
-    SUB A, B
+    sub A, B
     jcy calculation_error
     jmp calculation_success
 
