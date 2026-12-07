@@ -1,5 +1,5 @@
 ; Author: Alex Káčerík
-; Version: 1.0.2
+; Version: 1.0.4
 ; Description: Assembly calculator with a 4x4 keyboard and three 7-segment displays: add, subtract, multiply, divide (0-255).
 
 ; štruktúra vnútornej pamäte:
