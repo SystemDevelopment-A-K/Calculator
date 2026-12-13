@@ -1,5 +1,5 @@
 ; Author: Alex Káčerík
-; Version: 1.1.0
+; Version: 1.1.2
 ; Description: Assembly calculator with a 4x4 keyboard and three 7-segment displays: add, subtract, multiply, divide (0-255).
 
 ; Štruktúra externej pamäte (SRAM U6264B):
