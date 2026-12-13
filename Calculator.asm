@@ -2,185 +2,222 @@
 ; Version: 1.0.4
 ; Description: Assembly calculator with a 4x4 keyboard and three 7-segment displays: add, subtract, multiply, divide (0-255).
 
-; štruktúra vnútornej pamäte:
-; [0]=zadávané číslo 
-; [1]=prvý operand 
-; [2]=operátor 
-; [3]=chyba 
-; [4]=príznak "nové číslo"
+; Štruktúra vnútornej pamäte:
+; [0]: zadávané číslo
+; [1]: prvý operand
+; [2]: operátor
+; [3]: chyba (ak nejaká v programe nastala)
+; [4]: flag pre nové číslo
 
-init:
+; Tabuľka segmentov
+; index: číslica
+BYTE 0xC0 ; 0
+BYTE 0xF9 ; 1
+BYTE 0xA4 ; 2
+BYTE 0xB0 ; 3
+BYTE 0x99 ; 4
+BYTE 0x92 ; 5
+BYTE 0x82 ; 6
+BYTE 0xF8 ; 7
+BYTE 0x80 ; 8
+BYTE 0x90 ; 9
+BYTE 0xBF ; 10 = pomlčka (je špeciálna pre chybový stav)
+
+nastavPociatocnyStav:
     mvi A, 0
     mvi B, 0
     str B, A
+
     mvi B, 1
     str B, A
+
     mvi B, 2
     str B, A
+
     mvi B, 3
     str B, A
+
     mvi B, 4
     str B, A
 
-main:
-    cal show
+hlavnyCyklus:
+    cal zobrazitVystup
 
-wait_key:
-    cal read_key
+cakajKlavesu:
+    cal citajKlavesu
     cmi A, 0xFF
-    je wait_key
+    je cakajKlavesu
+
     mvi B, 3
     mvi D, 0
     str B, D
 
     cmi A, 10
-    jl  digit
+    jl spracujCislo
 
     cmi A, 10
-    je  operation_addition
+    je operaciaScitavania
     cmi A, 11
-    je  operation_subtraction
+    je operaciaOdcitavania
     cmi A, 12
-    je  operation_multiplication
+    je operaciaNasobenia
     cmi A, 13
-    je  operation_division
+    je operaciaDelenia
     cmi A, 14
-    je  button_equals
+    je vyhodnotVysledok
 
-    jmp button_clear
+    jmp vynulujVsetko
 
-released:
-    cal read_key
+cakajUvolnenieKlavesy:
+    cal citajKlavesu
     cmi A, 0xFF
-    jne released
-    jmp main
+    jne cakajUvolnenieKlavesy
+    jmp hlavnyCyklus
 
-read_key:
+citajKlavesu:
     inn A, 1110b
     ani A, 0x0F
     cmi A, 0x0F
-    jne key_row_1
+    jne prvyRiadok
+
     inn A, 1101b
     ani A, 0x0F
     cmi A, 0x0F
-    jne key_row_2
+    jne druhyRiadok
+
     inn A, 1011b
     ani A, 0x0F
     cmi A, 0x0F
-    jne key_row_3
+    jne tretiRiadok
+
     inn A, 0111b
     ani A, 0x0F
     cmi A, 0x0F
-    jne key_row_4
+    jne stvrtyRiadok
+
     mvi A, 0xFF
     ret
 
-key_row_1:
+prvyRiadok:
     mvi C, 0
-    jmp key_column
+    jmp najdiStlpec
 
-key_row_2:
+druhyRiadok:
     mvi C, 4
-    jmp key_column
+    jmp najdiStlpec
 
-key_row_3:
+tretiRiadok:
     mvi C, 8
-    jmp key_column
+    jmp najdiStlpec
 
-key_row_4:
+stvrtyRiadok:
     mvi C, 12
 
-key_column:
+najdiStlpec:
     mvi D, 0
 
-key_column_loop:
+sluckaHladaniaStlpca:
     mov B, A
     ani B, 1
-    je key_column_found
+    je stlpecNajdeny
     shr A, 1
     inc D
-    jmp key_column_loop
+    jmp sluckaHladaniaStlpca
 
-key_column_found:
+stlpecNajdeny:
     add C, D
     mov A, C
     ret
 
-digit:
+spracujCislo:
     mov D, A
+
     mvi B, 4
     ldr C, B
+
     cmi C, 0
-    JE  digit_append
+    je pridajCislicu
+
     mvi A, 0
+
     mvi B, 0
     str B, A
     mvi B, 4
     str B, A
 
-digit_append:
+pridajCislicu:
     mvi B, 0
     ldr A, B
     cmi A, 26
-    jge digit_ignore
+    jge vynechajCislicu
+
     mov B, A
+
     shl A, 3
     shl B, 1
     add A, B
     add A, D
-    jcy digit_ignore
+    jcy vynechajCislicu
+
     mvi B, 0
     str B, A
 
-digit_ignore:
-    jmp released
+vynechajCislicu:
+    jmp cakajUvolnenieKlavesy
 
-operation_addition:
+operaciaScitavania:
     mvi C, 1
-    jmp set_operation
+    jmp ulozOperaciu
 
-operation_subtraction:
+operaciaOdcitavania:
     mvi C, 2
-    jmp set_operation
+    jmp ulozOperaciu
 
-operation_multiplication: 
+operaciaNasobenia:
     mvi C, 3
-    jmp set_operation
+    jmp ulozOperaciu
 
-operation_division: 
+operaciaDelenia:
     mvi C, 4
 
-set_operation:
+ulozOperaciu:
     mvi B, 0
     ldr A, B
+
     mvi B, 1
     str B, A
+
     mvi B, 2
     str B, C
+
     mvi A, 1
     mvi B, 4
     str B, A
-    jmp released
+    jmp cakajUvolnenieKlavesy
 
-button_clear:
+vynulujVsetko:
     mvi A, 0
     mvi B, 0
     str B, A
+
     mvi B, 1
     str B, A
+
     mvi B, 2
     str B, A
+
     mvi B, 3
     str B, A
+
     mvi B, 4
     str B, A
-    jmp released
+    jmp cakajUvolnenieKlavesy
 
-button_equals:
+vyhodnotVysledok:
     mvi B, 2
     ldr C, B
     cmi C, 0
-    je  released
+    je cakajUvolnenieKlavesy
 
     mvi B, 1
     ldr A, B
@@ -190,103 +227,109 @@ button_equals:
     mov B, D
 
     cmi C, 1
-    je  calculate_addition
+    je pocitajScitanie
     cmi C, 2
-    je  calculate_subtraction
+    je pocitajOdcitanie
     cmi C, 3
-    je  calculate_multiplication
+    je pocitajNasobanie
 
-    jmp calculate_division
+    jmp pocitajDelenie
 
-calculate_addition:
+pocitajScitanie:
     add A, B
-    jcy calculation_error
-    jmp calculation_success
+    jcy chybnyVypocet
+    jmp uspesnyVypocet
 
-calculate_subtraction:
+pocitajOdcitanie:
     sub A, B
-    jcy calculation_error
-    jmp calculation_success
+    jcy chybnyVypocet
+    jmp uspesnyVypocet
 
-calculate_multiplication:
+pocitajNasobanie:
     mov C, A
     mvi A, 0
     cmi B, 0
-    je calculation_success
+    je uspesnyVypocet
 
-calculate_multiplication_l:
+sluckaNasobenia:
     add A, C
-    jcy calculation_error
+    jcy chybnyVypocet
     dec B
-    jnz calculate_multiplication_l
-    jmp calculation_success
+    jnz sluckaNasobenia
+    jmp uspesnyVypocet
 
-calculate_division:
+pocitajDelenie:
     cmi B, 0
-    je calculation_error
+    je chybnyVypocet
     mvi D, 0
 
-calculate_division_l:
+sluckaDelenia:
     cmp A, B
-    jl  calculate_division_exit
+    jl ukonciDelenie
     sub A, B
     inc D
-    jmp calculate_division_l
+    jmp sluckaDelenia
 
-calculate_division_exit:
+ukonciDelenie:
     mov A, D
 
-calculation_success:
+uspesnyVypocet:
     mvi B, 0
     str B, A
+
     mvi A, 0
     mvi B, 2
     str B, A
+
     mvi A, 1
     mvi B, 4
     str B, A
-    jmp released
+    jmp cakajUvolnenieKlavesy
 
-calculation_error:
+chybnyVypocet:
     mvi A, 0
     mvi B, 0
     str B, A
+
     mvi B, 2
     str B, A
+
     mvi B, 4
     str B, A
+
     mvi A, 1
     mvi B, 3
     str B, A
-    jmp released
+    jmp cakajUvolnenieKlavesy
 
-show:
+zobrazitVystup:
     mvi B, 3
     ldr A, B
     cmi A, 0
-    jne show_error
+    jne zobrazChybu
+
     mvi B, 0
     ldr A, B
     mvi B, 0
 
-show_hundred:
+stovky:
     cmi A, 100
-    jl  show_hundred_end
+    jl desiatky
     sbi A, 100
     inc B
-    jmp show_hundred
+    jmp stovky
 
-show_hundred_end:
+desiatky:
     mvi C, 0
 
-show_tens:
+sluckaDesiatky:
     cmi A, 10
-    jl  show_tens_end
+    jl zapisSegmenty
     sbi A, 10
     inc C
-    jmp show_tens
+    jmp sluckaDesiatky
 
-show_tens_end:
+zapisSegmenty:
     mmr D, A
     out 0x60, D
     mmr D, C
@@ -295,24 +338,10 @@ show_tens_end:
     out 0x30, D
     ret
 
-show_error:
+zobrazChybu:
     mvi A, 10
     mmr D, A
     out 0x60, D
     out 0x50, D
     out 0x30, D
     ret
-
-; tabuľka segmentov
-; index = číslica
-BYTE 0xC0   ; 0
-BYTE 0xF9   ; 1
-BYTE 0xA4   ; 2
-BYTE 0xB0   ; 3
-BYTE 0x99   ; 4
-BYTE 0x92   ; 5
-BYTE 0x82   ; 6
-BYTE 0xF8   ; 7
-BYTE 0x80   ; 8
-BYTE 0x90   ; 9
-BYTE 0xBF   ; 10 = pomlčka (pre chybový stav)
