@@ -2,7 +2,7 @@
 ; Version: 1.0.6
 ; Description: Assembly calculator with a 4x4 keyboard and three 7-segment displays: add, subtract, multiply, divide (0-255).
 
-; Štruktúra vnútornej pamäte:
+; Štruktúra externej pamäte (SRAM U6264B):
 ; [0]: zadávané číslo
 ; [1]: prvý operand
 ; [2]: operátor
@@ -25,20 +25,11 @@ BYTE 0xBF ; 10 = pomlčka (je špeciálna pre chybový stav)
 
 nastavPociatocnyStav:
     mvi A, 0
-    mvi B, 0
-    str B, A
-
-    mvi B, 1
-    str B, A
-
-    mvi B, 2
-    str B, A
-
-    mvi B, 3
-    str B, A
-
-    mvi B, 4
-    str B, A
+    smi 0, A
+    smi 1, A
+    smi 2, A
+    smi 3, A
+    smi 4, A
 
 hlavnyCyklus:
     cal zobrazitVystup
@@ -48,9 +39,8 @@ cakajKlavesu:
     cmi A, 0xFF
     je cakajKlavesu
 
-    mvi B, 3
     mvi D, 0
-    str B, D
+    smi 3, D
 
     cmi A, 10
     jl spracujCislo
@@ -132,22 +122,17 @@ stlpecNajdeny:
 spracujCislo:
     mov D, A
 
-    mvi B, 4
-    ldr C, B
+    lmi C, 4
 
     cmi C, 0
     je pridajCislicu
 
     mvi A, 0
-
-    mvi B, 0
-    str B, A
-    mvi B, 4
-    str B, A
+    smi 0, A
+    smi 4, A
 
 pridajCislicu:
-    mvi B, 0
-    ldr A, B
+    lmi A, 0
     cmi A, 26
     jge vynechajCislicu
 
@@ -159,8 +144,7 @@ pridajCislicu:
     add A, D
     jcy vynechajCislicu
 
-    mvi B, 0
-    str B, A
+    smi 0, A
 
 vynechajCislicu:
     jmp cakajUvolnenieKlavesy
@@ -181,50 +165,30 @@ operaciaDelenia:
     mvi C, 4
 
 ulozOperaciu:
-    mvi B, 0
-    ldr A, B
-
-    mvi B, 1
-    str B, A
-
-    mvi B, 2
-    str B, C
+    lmi A, 0
+    smi 1, A
+    smi 2, C
 
     mvi A, 1
-    mvi B, 4
-    str B, A
+    smi 4, A
     jmp cakajUvolnenieKlavesy
 
 vynulujVsetko:
     mvi A, 0
-    mvi B, 0
-    str B, A
-
-    mvi B, 1
-    str B, A
-
-    mvi B, 2
-    str B, A
-
-    mvi B, 3
-    str B, A
-
-    mvi B, 4
-    str B, A
+    smi 0, A
+    smi 1, A
+    smi 2, A
+    smi 3, A
+    smi 4, A
     jmp cakajUvolnenieKlavesy
 
 vyhodnotVysledok:
-    mvi B, 2
-    ldr C, B
+    lmi C, 2
     cmi C, 0
     je cakajUvolnenieKlavesy
 
-    mvi B, 1
-    ldr A, B
-
-    mvi B, 0
-    ldr D, B
-    mov B, D
+    lmi A, 1
+    lmi B, 0
 
     cmi C, 1
     je pocitajScitanie
@@ -274,42 +238,31 @@ ukonciDelenie:
     mov A, D
 
 uspesnyVypocet:
-    mvi B, 0
-    str B, A
+    smi 0, A
 
     mvi A, 0
-    mvi B, 2
-    str B, A
+    smi 2, A
 
     mvi A, 1
-    mvi B, 4
-    str B, A
+    smi 4, A
     jmp cakajUvolnenieKlavesy
 
 chybnyVypocet:
     mvi A, 0
-    mvi B, 0
-    str B, A
-
-    mvi B, 2
-    str B, A
-
-    mvi B, 4
-    str B, A
+    smi 0, A
+    smi 2, A
+    smi 4, A
 
     mvi A, 1
-    mvi B, 3
-    str B, A
+    smi 3, A
     jmp cakajUvolnenieKlavesy
 
 zobrazitVystup:
-    mvi B, 3
-    ldr A, B
+    lmi A, 3
     cmi A, 0
     jne zobrazChybu
 
-    mvi B, 0
-    ldr A, B
+    lmi A, 0
     mvi B, 0
 
 stovky:
